@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+python=$(printenv OPENIDEA_PROTO_PYTHON || true)
+if [ -z "$python" ]; then
+    python=$(command -v python3 || true)
+fi
+if [ -z "$python" ] && [ -x /opt/homebrew/bin/python3 ]; then
+    python=/opt/homebrew/bin/python3
+fi
+if [ -z "$python" ]; then
+    echo 'Proto Import Fix 需要 Python 3.10 或更新版本。' >&2
+    exit 1
+fi
+exec "$python" -B "$base/quickfix.py" "$@"
